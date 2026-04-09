@@ -30,17 +30,26 @@
 └── README.md           # 说明文档
 ```
 
-## 部署到GitHub Pages
+## 部署到Gitee Pages
 
-此网站已部署到 GitHub Pages，可通过以下地址访问：
+此网站已部署到 Gitee Pages（国内访问更快），可通过以下地址访问：
 
-[https://kinggggzt.github.io](https://kinggggzt.github.io)
+[https://kinggggzt.gitee.io](https://kinggggzt.gitee.io)
+
+## 部署到GitHub Pages（备选，国际访问）
+
+如需国际访问，也可部署到 GitHub Pages：
+
+1. 创建GitHub仓库：`kinggggzt.github.io`
+2. 推送代码到GitHub
+3. 在GitHub仓库设置中启用Pages
+4. 访问地址：[https://kinggggzt.github.io](https://kinggggzt.github.io)
 
 ## 本地运行
 
-1. 克隆仓库：
+1. 克隆仓库（从Gitee）：
    ```bash
-   git clone https://github.com/kinggggzt/kinggggzt.github.io.git
+   git clone https://gitee.com/kinggggzt/kinggggzt.gitee.io.git
    ```
 
 2. 在浏览器中打开 `index.html` 文件
