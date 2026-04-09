@@ -30,26 +30,32 @@
 └── README.md           # 说明文档
 ```
 
-## 部署到Gitee Pages
+## 部署到GitHub Pages
 
-此网站已部署到 Gitee Pages（国内访问更快），可通过以下地址访问：
+此网站已部署到 GitHub Pages，可通过以下地址访问：
 
-[https://kinggggzt.gitee.io](https://kinggggzt.gitee.io)
+[https://kinggggzt.github.io/kinggggzt/](https://kinggggzt.github.io/kinggggzt/)
 
-## 部署到GitHub Pages（备选，国际访问）
+**启用步骤**：
+1. 访问仓库：[https://github.com/kinggggzt/kinggggzt](https://github.com/kinggggzt/kinggggzt)
+2. 点击 "Settings" → "Pages"
+3. 在 "Source" 选择 `master` 分支
+4. 点击 "Save"
 
-如需国际访问，也可部署到 GitHub Pages：
+## 部署到Gitee Pages（备选，国内访问更快）
 
-1. 创建GitHub仓库：`kinggggzt.github.io`
-2. 推送代码到GitHub
-3. 在GitHub仓库设置中启用Pages
-4. 访问地址：[https://kinggggzt.github.io](https://kinggggzt.github.io)
+如需国内快速访问，也可部署到 Gitee Pages：
+
+1. 创建Gitee仓库：`kinggggzt.gitee.io`
+2. 推送代码到Gitee
+3. 在Gitee仓库服务中启用Pages
+4. 访问地址：[https://kinggggzt.gitee.io](https://kinggggzt.gitee.io)
 
 ## 本地运行
 
-1. 克隆仓库（从Gitee）：
+1. 克隆仓库（从GitHub）：
    ```bash
-   git clone https://gitee.com/kinggggzt/kinggggzt.gitee.io.git
+   git clone https://github.com/kinggggzt/kinggggzt.git
    ```
 
 2. 在浏览器中打开 `index.html` 文件
