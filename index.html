@@ -7,6 +7,15 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="结构工程师">
+    <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#00d9ff">
 </head>
 <body>
     <!-- 导航栏 -->
@@ -32,14 +41,15 @@
     <main class="container">
         <!-- 英雄区域 -->
         <section id="home" class="hero">
+            <canvas id="particles-canvas"></canvas>
             <div class="hero-content">
                 <h1 class="hero-title">
                     <span class="highlight">金振涛</span>
-                    <span class="subtitle">专注于市政结构与岩土工程设计</span>
+                    <span class="subtitle">中国市政中南院-结构工程师</span>
                 </h1>
                 <p class="hero-description">
-                    拥有<span class="highlight-text">8年+</span>经验的结构工程师，专长于市政工程、岩土工程的设计与分析。
-                    致力于将工程原理与创新技术结合，创造安全、高效、可持续的结构解决方案。
+                    &emsp;&emsp;拥有<span class="highlight-text">8年+</span>从业经验的结构工程师，专长于市政工程结构/岩土工程的方案分析与设计。
+                    致力于将力学原理与创新技术结合，创造安全、高效、可持续的工程设计方案。
                 </p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">联系我</a>
@@ -59,6 +69,23 @@
                     <div class="grid-lines"></div>
                 </div>
             </div>
+            <!-- 工程图纸展示区 -->
+            <div class="engineering-showcase">
+                <div class="showcase-item">
+                    <div class="showcase-frame">
+                        <div class="showcase-grid"></div>
+                        <img src="基坑.png" alt="基坑支护结构" class="showcase-img">
+                    </div>
+                    <p class="showcase-label">岩土工程设计</p>
+                </div>
+                <div class="showcase-item">
+                    <div class="showcase-frame">
+                        <div class="showcase-grid"></div>
+                        <img src="框架.png" alt="框架结构" class="showcase-img">
+                    </div>
+                    <p class="showcase-label">市政结构设计</p>
+                </div>
+            </div>
         </section>
 
         <!-- 关于我板块 -->
@@ -68,20 +95,21 @@
                 <div class="about-text">
                     <h3>市政结构+岩土工程师</h3>
                     <p>
-                        我是一名市政结构工程师，国家注册土木工程师（岩土）。在市政结构设计、岩土设计分析和安全性评估方面拥有丰富的经验。
-                        我的工作涵盖从方案设计到施工监督的全过程，确保每一个项目都符合最高的安全和质量标准。
+                        &emsp;&emsp;武汉理工大学土木工程专业，工程师职称，国家注册岩土工程师。<br>
+                        在市政结构设计、岩土工程设计和安全性评估方面拥有丰富的经验。
+                        深耕结构岩土复合领域，工作涵盖从方案设计到施工监督的全过程，确保每一个项目都符合最高的安全和质量标准。
                     </p>
                     <p>
-                        我热衷于运用最新的工程软件和技术，包括PKPM、理正深基坑、有限元分析和性能化设计方法，
-                        为客户提供创新且经济高效的结构解决方案。
+                        &emsp;&emsp;热衷于运用最新的工程软件和技术，包括PKPM、理正岩土、MidasGTS等有限元分析和性能化设计方法，
+                        为客户提供创新且经济高效的设计方案。
                     </p>
                     <div class="skills">
                         <h4>核心专长</h4>
                         <div class="skill-tags">
-                            <span class="skill-tag">结构分析与设计</span>
-                            <span class="skill-tag">有限元建模</span>
-                            <span class="skill-tag">岩土分析与设计</span>
-                            <span class="skill-tag">混凝土结构设计</span>
+                            <span class="skill-tag">结构方案设计</span>
+                            <span class="skill-tag">岩土方案设计</span>
+                            <span class="skill-tag">有限元仿真模拟</span>
+                            <span class="skill-tag">资深猫咪饲养员</span>
                             <span class="skill-tag">项目协调与管理</span>
                             <span class="skill-tag">施工技术支持</span>
                         </div>
@@ -104,7 +132,7 @@
                     <div class="timeline-content">
                         <h3>市政结构工程师</h3>
                         <p class="company">中国市政工程中南设计研究总院有限公司</p>
-                        <p>负责大型给水排水、工业污水厂和城市管网等项目的结构设计、基坑边坡设计，领导设计团队完成多个标志性给排水厂项目。</p>
+                        <p>&emsp;&emsp;负责大型给水排水、工业污水厂和城市管网等项目的结构设计、基坑边坡设计，领导设计团队完成多个标志性项目。</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -112,7 +140,7 @@
                     <div class="timeline-content">
                         <h3>助理工程师</h3>
                         <p class="company">中国市政工程中南设计研究总院有限公司</p>
-                        <p>协助<span class="highlight-text">湖北省“楚天英才”叶井亮同志</span>进行结构计算、图纸交付和现场技术指导等工作。</p>
+                        <p>&emsp;&emsp;协助<span class="highlight-text talent-link" data-talent="yejingliang">湖北省”楚天英才”叶井亮同志</span>进行结构计算、图纸交付和现场技术指导等工作。</p>
                     </div>
                 </div>
             </div>
@@ -158,24 +186,66 @@
                 <div class="qr-section">
     <div class="qr-card">
         <h3>微信二维码</h3>
-        <div class="qr-code">
-            <img src="wechat-qr.png" alt="微信二维码" class="qr-image">
+        <div class="qr-image-container" id="qr-toggle">
+            <img src="PAOPAO.png" alt="泡泡覆盖层" class="qr-image-overlay">
+            <img src="wechat-qr.png" alt="微信二维码" class="qr-image-main">
         </div>
-        <p class="qr-note">扫描上方二维码，添加我的微信进行直接沟通</p>
+        <p class="qr-note">我是肥猫泡泡</p>
     </div>
 </div>
             </div>
         </section>
     </main>
 
+    <!-- 人才照片弹窗 -->
+    <div id="talent-modal" class="talent-modal">
+        <div class="talent-modal-content">
+            <span class="talent-modal-close">&times;</span>
+            <img src="叶井亮.jpg" alt="叶井亮" class="talent-modal-img">
+            <p class="talent-modal-caption">叶井亮 - 湖北省"楚天英才"</p>
+        </div>
+    </div>
+
     <!-- 页脚 -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 金振涛工程师个人主页. 保留所有权利.</p>
+            <p>&copy; 2026 金振涛工程师个人主页. 仅供娱乐！</p>
             <p>设计理念: 安全 · 创新 · 专业 · 可靠</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>
+      // 注册Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('sw.js')
+            .then(function(registration) {
+              console.log('Service Worker 注册成功:', registration.scope);
+
+              // 检查更新
+              registration.addEventListener('updatefound', function() {
+                const newWorker = registration.installing;
+                console.log('Service Worker 更新发现:', newWorker.state);
+
+                newWorker.addEventListener('statechange', function() {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    console.log('新内容可用，请刷新页面！');
+                    // 这里可以添加UI提示让用户刷新
+                  }
+                });
+              });
+            })
+            .catch(function(error) {
+              console.log('Service Worker 注册失败:', error);
+            });
+        });
+
+        // 监听控制器变化
+        navigator.serviceWorker.addEventListener('controllerchange', function() {
+          console.log('Service Worker 控制器变更，页面已更新');
+        });
+      }
+    </script>
 </body>
 </html>
