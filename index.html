@@ -18,6 +18,11 @@
     <meta name="theme-color" content="#00d9ff">
 </head>
 <body>
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
     <!-- 导航栏 -->
     <nav class="navbar">
         <div class="container">
@@ -247,5 +252,48 @@
         });
       }
     </script>
+
+    <!-- 视觉控制面板 -->
+    <div class="visual-controls">
+        <div class="control-panel">
+            <div class="control-header">
+                <h4>视觉控制</h4>
+                <button class="control-toggle">-</button>
+            </div>
+            <div class="control-content">
+                <div class="control-group">
+                    <label>粒子模式</label>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="normal">普通</button>
+                        <button class="mode-btn" data-mode="follow">跟随</button>
+                        <button class="mode-btn" data-mode="orbit">环绕</button>
+                        <button class="mode-btn" data-mode="pulse">脉动</button>
+                        <button class="mode-btn" data-mode="disperse">分散</button>
+                        <button class="mode-btn" data-mode="attract">吸引</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>粒子数量: <span id="particle-count">0</span></label>
+                    <input type="range" id="particle-slider" min="10" max="500" value="100" class="control-slider">
+                </div>
+                <div class="control-group">
+                    <label>交互强度: <span id="strength-value">50%</span></label>
+                    <input type="range" id="strength-slider" min="10" max="200" value="100" class="control-slider">
+                </div>
+                <div class="control-buttons">
+                    <button id="add-particles" class="control-btn">添加粒子</button>
+                    <button id="clear-particles" class="control-btn">清空粒子</button>
+                    <button id="reset-visuals" class="control-btn">重置</button>
+                </div>
+                <div class="control-status">
+                    <p>当前模式: <span id="current-mode">普通</span></p>
+                    <p>粒子数: <span id="current-count">0</span></p>
+                </div>
+            </div>
+        </div>
+        <button class="control-panel-toggle">
+            <i class="fas fa-sliders-h"></i>
+        </button>
+    </div>
 </body>
 </html>
