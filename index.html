@@ -54,7 +54,7 @@
                 </h1>
                 <p class="hero-description">
                     &emsp;&emsp;拥有<span class="highlight-text">8年+</span>从业经验的结构工程师，专长于市政工程结构/岩土工程的方案分析与设计。
-                    致力于将力学原理与创新技术结合，创造安全、高效、可持续的工程设计方案。
+                    致力于将设计原理与创新技术结合，创造安全、高效、可持续的工程设计方案。
                 </p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary">联系我</a>
@@ -95,14 +95,13 @@
 
         <!-- 关于我板块 -->
         <section id="about" class="about">
+            <canvas id="about-canvas" class="section-canvas"></canvas>
             <h2 class="section-title">关于我</h2>
             <div class="about-content">
                 <div class="about-text">
                     <h3>市政结构+岩土工程师</h3>
                     <p>
-                        &emsp;&emsp;武汉理工大学土木工程专业，工程师职称，国家注册岩土工程师。<br>
-                        在市政结构设计、岩土工程设计和安全性评估方面拥有丰富的经验。
-                        深耕结构岩土复合领域，工作涵盖从方案设计到施工监督的全过程，确保每一个项目都符合最高的安全和质量标准。
+                        &emsp;&emsp;毕业于武汉理工大学土木工程专业，工程师职称，国家注册岩土工程师。在市政结构设计、岩土工程设计和安全性评估方面拥有丰富的经验。深耕结构岩土复合领域，工作涵盖从方案设计到施工监督的全过程，确保每一个项目都符合最高的安全和质量标准。
                     </p>
                     <p>
                         &emsp;&emsp;热衷于运用最新的工程软件和技术，包括PKPM、理正岩土、MidasGTS等有限元分析和性能化设计方法，
@@ -130,6 +129,7 @@
 
         <!-- 经验板块 -->
         <section id="experience" class="experience">
+            <canvas id="experience-canvas" class="section-canvas"></canvas>
             <h2 class="section-title">专业经验</h2>
             <div class="timeline">
                 <div class="timeline-item">
@@ -137,7 +137,7 @@
                     <div class="timeline-content">
                         <h3>市政结构工程师</h3>
                         <p class="company">中国市政工程中南设计研究总院有限公司</p>
-                        <p>&emsp;&emsp;负责大型给水排水、工业污水厂和城市管网等项目的结构设计、基坑边坡设计，领导设计团队完成多个标志性项目。</p>
+                        <p>&emsp;&emsp;负责大型给水排水、工业污水厂和城市管网等项目的结构设计、基坑边坡设计，主导设计团队完成多个标志性项目。</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -153,6 +153,7 @@
 
         <!-- 联系板块 -->
         <section id="contact" class="contact">
+            <canvas id="contact-canvas" class="section-canvas"></canvas>
             <h2 class="section-title">联系方式</h2>
             <div class="contact-content">
                 <div class="contact-info">
@@ -195,7 +196,7 @@
             <img src="PAOPAO.png" alt="泡泡覆盖层" class="qr-image-overlay">
             <img src="wechat-qr.png" alt="微信二维码" class="qr-image-main">
         </div>
-        <p class="qr-note">我是肥猫泡泡</p>
+        <p class="qr-note">肥猫泡泡</p>
     </div>
 </div>
             </div>
@@ -214,7 +215,7 @@
     <!-- 页脚 -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 金振涛工程师个人主页. 仅供娱乐！</p>
+            <p>&copy; 2026 个人主页TEST. 仅供娱乐！</p>
             <p>设计理念: 安全 · 创新 · 专业 · 可靠</p>
         </div>
     </footer>
@@ -253,47 +254,5 @@
       }
     </script>
 
-    <!-- 视觉控制面板 -->
-    <div class="visual-controls">
-        <div class="control-panel">
-            <div class="control-header">
-                <h4>视觉控制</h4>
-                <button class="control-toggle">-</button>
-            </div>
-            <div class="control-content">
-                <div class="control-group">
-                    <label>粒子模式</label>
-                    <div class="mode-buttons">
-                        <button class="mode-btn active" data-mode="normal">普通</button>
-                        <button class="mode-btn" data-mode="follow">跟随</button>
-                        <button class="mode-btn" data-mode="orbit">环绕</button>
-                        <button class="mode-btn" data-mode="pulse">脉动</button>
-                        <button class="mode-btn" data-mode="disperse">分散</button>
-                        <button class="mode-btn" data-mode="attract">吸引</button>
-                    </div>
-                </div>
-                <div class="control-group">
-                    <label>粒子数量: <span id="particle-count">0</span></label>
-                    <input type="range" id="particle-slider" min="10" max="500" value="100" class="control-slider">
-                </div>
-                <div class="control-group">
-                    <label>交互强度: <span id="strength-value">50%</span></label>
-                    <input type="range" id="strength-slider" min="10" max="200" value="100" class="control-slider">
-                </div>
-                <div class="control-buttons">
-                    <button id="add-particles" class="control-btn">添加粒子</button>
-                    <button id="clear-particles" class="control-btn">清空粒子</button>
-                    <button id="reset-visuals" class="control-btn">重置</button>
-                </div>
-                <div class="control-status">
-                    <p>当前模式: <span id="current-mode">普通</span></p>
-                    <p>粒子数: <span id="current-count">0</span></p>
-                </div>
-            </div>
-        </div>
-        <button class="control-panel-toggle">
-            <i class="fas fa-sliders-h"></i>
-        </button>
-    </div>
 </body>
 </html>

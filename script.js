@@ -10,7 +10,7 @@ const ParticleModes = {
 };
 
 class ParticleSystem {
-    constructor(canvasId) {
+    constructor(canvasId, options = {}) {
         this.canvas = document.getElementById(canvasId);
         if (!this.canvas) return;
 
@@ -19,13 +19,25 @@ class ParticleSystem {
         this.mouse = { x: null, y: null };
         this.touchPoint = { x: null, y: null, radius: 0, alpha: 0 };
         this.animationId = null;
-        this.mode = ParticleModes.NORMAL; // 默认模式
+        this.isVisible = true;
+        this.isPaused = false;
+        this.mode = ParticleModes.PULSE; // 默认脉动模式
         this.modeConfig = {
             followStrength: 0.02,
             orbitRadius: 50,
             pulseSpeed: 0.05,
             disperseStrength: 0.1,
             attractStrength: 0.015
+        };
+
+        // 自定义选项
+        this.options = {
+            density: options.density || 15000, // 粒子密度（越小粒子越多）
+            color: options.color || '0, 217, 255', // 粒子颜色
+            maxSpeed: options.maxSpeed || 1,
+            connectionDistance: options.connectionDistance || 120,
+            mouseConnectionDistance: options.mouseConnectionDistance || 150,
+            ...options
         };
 
         // 将实例附加到canvas元素以便外部访问
@@ -38,17 +50,51 @@ class ParticleSystem {
         this.resize();
         this.createParticles();
         this.bindEvents();
+        this.setupIntersectionObserver();
         this.animate();
     }
 
+    setupIntersectionObserver() {
+        // 使用 IntersectionObserver 检测 canvas 是否可见
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                this.isVisible = entry.isIntersecting;
+                // 当可见且动画未在运行时，重新启动动画
+                if (this.isVisible && !this.animationId) {
+                    this.animate();
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '50px'
+        });
+
+        observer.observe(this.canvas);
+    }
+
+    pause() {
+        this.isPaused = true;
+        if (this.animationId) {
+            cancelAnimationFrame(this.animationId);
+            this.animationId = null;
+        }
+    }
+
+    start() {
+        this.isPaused = false;
+        if (!this.animationId) {
+            this.animate();
+        }
+    }
+
     resize() {
-        const hero = this.canvas.parentElement;
-        this.canvas.width = hero.offsetWidth;
-        this.canvas.height = hero.offsetHeight;
+        const parent = this.canvas.parentElement;
+        this.canvas.width = parent.offsetWidth;
+        this.canvas.height = parent.offsetHeight;
     }
 
     createParticles() {
-        const particleCount = Math.floor((this.canvas.width * this.canvas.height) / 15000);
+        const particleCount = Math.floor((this.canvas.width * this.canvas.height) / this.options.density);
         this.particles = [];
 
         for (let i = 0; i < particleCount; i++) {
@@ -149,7 +195,7 @@ class ParticleSystem {
 
         // 闪烁效果
         let alpha = 0.6;
-        let color = '0, 217, 255'; // 青色
+        let color = this.options.color;
 
         if (particle.flash && particle.flash > 0) {
             // 闪烁时使用亮黄色
@@ -162,11 +208,11 @@ class ParticleSystem {
     }
 
     drawConnection(p1, p2, distance) {
-        const opacity = 1 - distance / 120;
+        const opacity = 1 - distance / this.options.connectionDistance;
         this.ctx.beginPath();
         this.ctx.moveTo(p1.x, p1.y);
         this.ctx.lineTo(p2.x, p2.y);
-        this.ctx.strokeStyle = `rgba(0, 217, 255, ${opacity * 0.3})`;
+        this.ctx.strokeStyle = `rgba(${this.options.color}, ${opacity * 0.3})`;
         this.ctx.lineWidth = 1;
         this.ctx.stroke();
     }
@@ -279,7 +325,7 @@ class ParticleSystem {
         this.particles.push(newParticle);
 
         // 限制最大粒子数量（性能考虑）
-        const maxParticles = Math.floor((this.canvas.width * this.canvas.height) / 5000);
+        const maxParticles = Math.floor((this.canvas.width * this.canvas.height) / (this.options.density / 3));
         if (this.particles.length > maxParticles) {
             this.particles.shift(); // 移除最旧的粒子
         }
@@ -308,6 +354,12 @@ class ParticleSystem {
     }
 
     animate() {
+        // 如果不可见或已暂停，停止动画循环
+        if (!this.isVisible || this.isPaused) {
+            this.animationId = null;
+            return;
+        }
+
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         // 更新和绘制粒子
@@ -326,7 +378,7 @@ class ParticleSystem {
             if (particle.y < 0 || particle.y > this.canvas.height) particle.vy *= -1;
 
             // 限制速度
-            const maxSpeed = 1;
+            const maxSpeed = this.options.maxSpeed;
             const speed = Math.sqrt(particle.vx * particle.vx + particle.vy * particle.vy);
             if (speed > maxSpeed) {
                 particle.vx = (particle.vx / speed) * maxSpeed;
@@ -348,7 +400,7 @@ class ParticleSystem {
                 const dy = this.particles[i].y - this.particles[j].y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 120) {
+                if (distance < this.options.connectionDistance) {
                     this.drawConnection(this.particles[i], this.particles[j], distance);
                 }
             }
@@ -359,12 +411,12 @@ class ParticleSystem {
                 const dy = this.particles[i].y - this.mouse.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 150) {
-                    const opacity = 1 - distance / 150;
+                if (distance < this.options.mouseConnectionDistance) {
+                    const opacity = 1 - distance / this.options.mouseConnectionDistance;
                     this.ctx.beginPath();
                     this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
                     this.ctx.lineTo(this.mouse.x, this.mouse.y);
-                    this.ctx.strokeStyle = `rgba(0, 217, 255, ${opacity * 0.5})`;
+                    this.ctx.strokeStyle = `rgba(${this.options.color}, ${opacity * 0.5})`;
                     this.ctx.lineWidth = 1.5;
                     this.ctx.stroke();
                 }
@@ -594,8 +646,41 @@ class CubeController {
 
 // DOM 加载完成后执行
 document.addEventListener('DOMContentLoaded', function() {
-    // 初始化粒子背景
-    new ParticleSystem('particles-canvas');
+    // 初始化粒子背景 - 各区域独立实例
+    // Hero区域 - 主粒子系统，青色，标准密度
+    window.heroParticles = new ParticleSystem('particles-canvas', {
+        density: 15000,
+        color: '0, 217, 255',
+        connectionDistance: 120,
+        mouseConnectionDistance: 150
+    });
+
+    // About区域 - 淡青色，低密度，更柔和
+    window.aboutParticles = new ParticleSystem('about-canvas', {
+        density: 20000,
+        color: '100, 200, 255',
+        connectionDistance: 100,
+        mouseConnectionDistance: 120,
+        maxSpeed: 0.8
+    });
+
+    // Experience区域 - 淡紫色，垂直运动倾向
+    window.experienceParticles = new ParticleSystem('experience-canvas', {
+        density: 18000,
+        color: '180, 160, 255',
+        connectionDistance: 110,
+        mouseConnectionDistance: 130,
+        maxSpeed: 0.9
+    });
+
+    // Contact区域 - 白色/银色，汇聚效果
+    window.contactParticles = new ParticleSystem('contact-canvas', {
+        density: 16000,
+        color: '200, 220, 255',
+        connectionDistance: 130,
+        mouseConnectionDistance: 160,
+        maxSpeed: 1.2
+    });
 
     // 初始化立方体交互控制器
     const cubeElement = document.querySelector('.cube');
@@ -782,187 +867,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // 视觉控制面板初始化
-    const visualControls = document.querySelector('.visual-controls');
-    const controlPanel = document.querySelector('.control-panel');
-    const controlToggle = document.querySelector('.control-toggle');
-    const panelToggle = document.querySelector('.control-panel-toggle');
-    const modeButtons = document.querySelectorAll('.mode-btn');
-    const particleSlider = document.getElementById('particle-slider');
-    const strengthSlider = document.getElementById('strength-slider');
-    const addParticlesBtn = document.getElementById('add-particles');
-    const clearParticlesBtn = document.getElementById('clear-particles');
-    const resetVisualsBtn = document.getElementById('reset-visuals');
-    const currentModeSpan = document.getElementById('current-mode');
-    const currentCountSpan = document.getElementById('current-count');
-    const particleCountSpan = document.getElementById('particle-count');
-    const strengthValueSpan = document.getElementById('strength-value');
-
-    // 获取粒子系统实例
-    let particleSystem = null;
-    // 注意：我们需要修改ParticleSystem类以允许外部访问实例
-    // 暂时使用全局变量存储引用
-    const particlesCanvas = document.getElementById('particles-canvas');
-    if (particlesCanvas && particlesCanvas.particleSystem) {
-        particleSystem = particlesCanvas.particleSystem;
-    }
-
-    // 控制面板展开/收起
-    if (controlToggle && controlPanel) {
-        controlToggle.addEventListener('click', function() {
-            controlPanel.classList.toggle('collapsed');
-            this.textContent = controlPanel.classList.contains('collapsed') ? '+' : '-';
-        });
-    }
-
-    // 面板切换按钮
-    if (panelToggle && controlPanel) {
-        panelToggle.addEventListener('click', function() {
-            controlPanel.classList.toggle('collapsed');
-            controlToggle.textContent = controlPanel.classList.contains('collapsed') ? '+' : '-';
-        });
-    }
-
-    // 粒子模式切换
-    if (modeButtons.length > 0) {
-        modeButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const mode = this.getAttribute('data-mode');
-
-                // 更新按钮状态
-                modeButtons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-
-                // 更新显示
-                if (currentModeSpan) {
-                    const modeNames = {
-                        'normal': '普通',
-                        'follow': '跟随',
-                        'orbit': '环绕',
-                        'pulse': '脉动',
-                        'disperse': '分散',
-                        'attract': '吸引'
-                    };
-                    currentModeSpan.textContent = modeNames[mode] || mode;
-                }
-
-                // 应用模式到粒子系统
-                if (particleSystem) {
-                    const modeMap = {
-                        'normal': ParticleModes.NORMAL,
-                        'follow': ParticleModes.FOLLOW,
-                        'orbit': ParticleModes.ORBIT,
-                        'pulse': ParticleModes.PULSE,
-                        'disperse': ParticleModes.DISPERSE,
-                        'attract': ParticleModes.ATTRACT
-                    };
-                    particleSystem.mode = modeMap[mode] || ParticleModes.NORMAL;
-                    particleSystem.triggerVisualFeedback(); // 触发视觉反馈
-                }
-            });
-        });
-    }
-
-    // 粒子数量滑块
-    if (particleSlider && particleCountSpan) {
-        particleSlider.addEventListener('input', function() {
-            const value = this.value;
-            particleCountSpan.textContent = value;
-
-            // 更新粒子系统
-            if (particleSystem) {
-                // 这里需要实现调整粒子数量的功能
-                // 暂时只更新显示
-            }
-        });
-    }
-
-    // 交互强度滑块
-    if (strengthSlider && strengthValueSpan) {
-        strengthSlider.addEventListener('input', function() {
-            const value = this.value;
-            const percentage = Math.round((value / 200) * 100);
-            strengthValueSpan.textContent = `${percentage}%`;
-
-            // 更新粒子系统配置
-            if (particleSystem) {
-                const strength = value / 100; // 转换为强度系数
-                particleSystem.modeConfig.followStrength = 0.02 * strength;
-                particleSystem.modeConfig.attractStrength = 0.015 * strength;
-                particleSystem.modeConfig.disperseStrength = 0.1 * strength;
-            }
-        });
-    }
-
-    // 添加粒子按钮
-    if (addParticlesBtn) {
-        addParticlesBtn.addEventListener('click', function() {
-            if (particleSystem && particleSystem.canvas) {
-                // 在随机位置添加10个粒子
-                for (let i = 0; i < 10; i++) {
-                    const x = Math.random() * particleSystem.canvas.width;
-                    const y = Math.random() * particleSystem.canvas.height;
-                    particleSystem.createParticleAt(x, y);
-                }
-            }
-        });
-    }
-
-    // 清空粒子按钮
-    if (clearParticlesBtn) {
-        clearParticlesBtn.addEventListener('click', function() {
-            if (particleSystem) {
-                particleSystem.particles = [];
-            }
-        });
-    }
-
-    // 重置按钮
-    if (resetVisualsBtn) {
-        resetVisualsBtn.addEventListener('click', function() {
-            // 重置滑块
-            if (particleSlider) {
-                particleSlider.value = 100;
-                particleCountSpan.textContent = '100';
-            }
-            if (strengthSlider) {
-                strengthSlider.value = 100;
-                strengthValueSpan.textContent = '50%';
-            }
-
-            // 重置模式
-            if (modeButtons.length > 0) {
-                modeButtons.forEach(btn => btn.classList.remove('active'));
-                modeButtons[0].classList.add('active');
-                if (currentModeSpan) {
-                    currentModeSpan.textContent = '普通';
-                }
-            }
-
-            // 重置粒子系统
-            if (particleSystem) {
-                particleSystem.mode = ParticleModes.NORMAL;
-                particleSystem.modeConfig = {
-                    followStrength: 0.02,
-                    orbitRadius: 50,
-                    pulseSpeed: 0.05,
-                    disperseStrength: 0.1,
-                    attractStrength: 0.015
-                };
-                particleSystem.particles = [];
-                particleSystem.createParticles();
-            }
-        });
-    }
-
-    // 更新粒子计数显示
-    function updateParticleCount() {
-        if (particleSystem && currentCountSpan) {
-            currentCountSpan.textContent = particleSystem.particles.length;
-        }
-        requestAnimationFrame(updateParticleCount);
-    }
-
-    // 启动粒子计数更新
-    updateParticleCount();
 });
