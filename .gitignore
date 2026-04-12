@@ -74,3 +74,6 @@ htmlcov/
 *.pdf
 !黑背景证件照.jpg
 !wechat-qr.png
+
+# Backup files
+*.backup
