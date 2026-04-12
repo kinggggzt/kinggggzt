@@ -127,7 +127,6 @@ class ParticleSystem {
 
         // 触摸事件支持
         const handleTouch = (e) => {
-            e.preventDefault();
             const rect = this.canvas.getBoundingClientRect();
 
             if (e.touches.length > 0) {
@@ -157,11 +156,10 @@ class ParticleSystem {
             }
         };
 
-        this.canvas.addEventListener('touchstart', handleTouch);
-        this.canvas.addEventListener('touchmove', handleTouch);
+        this.canvas.addEventListener('touchstart', handleTouch, { passive: true });
+        this.canvas.addEventListener('touchmove', handleTouch, { passive: true });
 
         this.canvas.addEventListener('touchend', (e) => {
-            e.preventDefault();
             // 如果所有触点都离开，清空鼠标位置
             if (e.touches.length === 0) {
                 this.mouse.x = null;
@@ -170,7 +168,7 @@ class ParticleSystem {
                 // 还有触点存在，重新计算位置
                 handleTouch(e);
             }
-        });
+        }, { passive: true });
 
         // 点击添加粒子
         this.canvas.addEventListener('click', (e) => {
@@ -497,13 +495,11 @@ class CubeController {
 
     onTouchMove(e) {
         if (!this.isDragging || e.touches.length !== 1) return;
-        e.preventDefault();
         this.drag(e.touches[0].clientX, e.touches[0].clientY);
     }
 
     onTouchEnd(e) {
         if (!this.isDragging) return;
-        e.preventDefault();
         this.endDrag();
     }
 
